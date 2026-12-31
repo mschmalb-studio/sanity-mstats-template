@@ -9,18 +9,11 @@ export default defineType({
   title: 'Blog / Artigos',
   type: 'document',
 
-  groups: [
-    {name: 'general', title: 'Informações Básicas', default: true},
-    {name: 'content', title: 'Conteúdo do Artigo'},
-    {name: 'meta', title: 'Publicação e Autoria'},
-  ],
-
   fields: [
     defineField({
       name: 'title',
       title: 'Título do Artigo',
       type: 'string',
-      group: 'general',
       validation: (Rule) => Rule.required().error('O título do artigo é obrigatório.'),
     }),
     defineField({
@@ -28,14 +21,12 @@ export default defineType({
       title: 'Subtítulo / Resumo Curto',
       type: 'text',
       rows: 2,
-      group: 'general',
       description: 'Breve introdução exibida em listagens e cards do blog.',
     }),
     defineField({
       name: 'slug',
       title: 'Slug (URL Amigável)',
       type: 'slug',
-      group: 'general',
       options: {
         source: 'title',
         maxLength: 96,
@@ -46,7 +37,6 @@ export default defineType({
       name: 'mainImage',
       title: 'Imagem de Capa',
       type: 'image',
-      group: 'general',
       options: {hotspot: true},
       fields: [
         {
@@ -63,7 +53,6 @@ export default defineType({
       name: 'body',
       title: 'Corpo do Artigo',
       type: 'array',
-      group: 'content',
       of: [
         {type: 'block'},
         {
@@ -92,14 +81,12 @@ export default defineType({
       title: 'Autor do Artigo',
       type: 'reference',
       to: [{type: 'person'}],
-      group: 'meta',
       description: 'Selecione quem escreveu este artigo a partir da lista de Pessoas.',
     }),
     defineField({
       name: 'publishedAt',
       title: 'Data de Publicação',
       type: 'datetime',
-      group: 'meta',
       validation: (Rule) => Rule.required().error('A data de publicação é obrigatória.'),
       initialValue: () => new Date().toISOString(),
     }),
@@ -107,13 +94,12 @@ export default defineType({
       name: 'categories',
       title: 'Categorias do Artigo',
       type: 'array',
-      group: 'meta',
       of: [{type: 'reference', to: [{type: 'category'}]}],
       description: 'Associe o artigo às categorias do site.',
     }),
 
     // --- RODAPÉ GLOBAL ---
-    getGlobalFooterField(['general', 'content', 'meta']),
+    getGlobalFooterField(),
   ],
 
   preview: {

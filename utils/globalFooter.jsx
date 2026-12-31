@@ -15,12 +15,11 @@ function CleanNoticeComponent() {
   )
 }
 
-export function getGlobalFooterField(groupNames = []) {
+export function getGlobalFooterField() {
   return defineField({
     name: 'globalFooterNotice',
     title: 'Atenção', // MUDANÇA AQUI: Título limpo e direto
     type: 'string',
-    group: groupNames.length > 0 ? groupNames : undefined,
     components: {
       input: CleanNoticeComponent,
     },

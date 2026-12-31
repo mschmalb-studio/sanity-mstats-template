@@ -8,17 +8,11 @@ export default defineType({
   title: 'Construtor de Formulários',
   type: 'document',
 
-  groups: [
-    {name: 'general', title: 'Configuração Básica', default: true},
-    {name: 'fieldsGroup', title: 'Campos do Formulário'},
-  ],
-
   fields: [
     defineField({
       name: 'title',
       title: 'Título Interno do Formulário',
       type: 'string',
-      group: 'general',
       validation: (Rule) => Rule.required().error('O título interno é obrigatório.'),
       description: 'Ex: Formulário de Contato Principal, Orçamento de Serviços, Agendamento.',
     }),
@@ -26,7 +20,6 @@ export default defineType({
       name: 'formId',
       title: 'Identificador Único (Slug / ID)',
       type: 'slug',
-      group: 'general',
       options: {source: 'title', maxLength: 50},
       validation: (Rule) => Rule.required().error('O identificador é obrigatório para o front-end.'),
       description: 'Usado pelo front-end (ex: /contato, /orcamento) para buscar o formulário correto.',
@@ -36,7 +29,6 @@ export default defineType({
       title: 'Mensagem de Sucesso no Envio',
       type: 'text',
       rows: 2,
-      group: 'general',
       initialValue: 'Mensagem enviada com sucesso! Retornaremos em breve.',
     }),
 
@@ -45,7 +37,6 @@ export default defineType({
       name: 'formFields',
       title: 'Campos do Formulário',
       type: 'array',
-      group: 'fieldsGroup',
       description: 'Adicione, organize e configure os campos que aparecerão neste formulário.',
       of: [
         // 1. Campo de Texto Curto (Nome, E-mail, Telefone, etc.)

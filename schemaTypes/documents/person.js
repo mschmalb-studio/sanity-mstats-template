@@ -10,7 +10,6 @@ function personImageField(config) {
     title: config.title,
     description: config.description,
     type: 'image',
-    group: ['general', 'media', 'social'],
     fieldset: config.fieldset,
     options: {
       hotspot: true,
@@ -31,12 +30,6 @@ export default defineType({
   title: 'Pessoas / Colaboradores',
   type: 'document',
 
-  groups: [
-    {name: 'general', title: 'Informações Principais', default: true},
-    {name: 'media', title: 'Mídia e Galeria'},
-    {name: 'social', title: 'Contatos e Social'},
-  ],
-
   fieldsets: [
     {name: 'identity', title: '📂 Dados de Identificação', options: {columns: 2}},
     {name: 'bios', title: '✍ Biografias e Textos', options: {columns: 1}},
@@ -51,7 +44,6 @@ export default defineType({
       name: 'name',
       title: 'Nome Completo / Artístico',
       type: 'string',
-      group: ['general', 'media', 'social'],
       fieldset: 'identity',
       validation: (Rule) => Rule.required().error('O nome é obrigatório.'),
     }),
@@ -59,7 +51,6 @@ export default defineType({
       name: 'slug',
       title: 'Slug (URL)',
       type: 'slug',
-      group: ['general', 'media', 'social'],
       fieldset: 'identity',
       options: {
         source: 'name',
@@ -71,7 +62,6 @@ export default defineType({
       name: 'role',
       title: 'Especialidade / Cargo / Função',
       type: 'string',
-      group: ['general', 'media', 'social'],
       fieldset: 'identity',
       description: 'Ex: Artista, Colaborador, Gerente.',
     }),
@@ -79,7 +69,6 @@ export default defineType({
       name: 'location',
       title: 'Localização (Cidade / País)',
       type: 'string',
-      group: ['general', 'media', 'social'],
       fieldset: 'identity',
       description: 'Ex: São Paulo, SP — Brasil',
     }),
@@ -87,7 +76,6 @@ export default defineType({
       name: 'specialties',
       title: 'Lista de Estilos / Habilidades',
       type: 'array',
-      group: ['general', 'media', 'social'],
       of: [{type: 'string'}],
       options: {
         layout: 'tags',
@@ -99,7 +87,6 @@ export default defineType({
       title: 'Biografia Curta (Resumo)',
       type: 'text',
       rows: 3,
-      group: ['general', 'media', 'social'],
       fieldset: 'bios',
       validation: (Rule) =>
         Rule.max(500).warning('Recomendado ter no máximo 500 caracteres para melhor encaixe em cards e listagens.'),
@@ -110,7 +97,6 @@ export default defineType({
       title: 'Biografia Longa (Completa)',
       type: 'array',
       of: [{type: 'block'}],
-      group: ['general', 'media', 'social'],
       fieldset: 'bios',
       description: 'Texto completo e livre para a página de perfil individual do profissional.',
     }),
@@ -132,7 +118,6 @@ export default defineType({
       name: 'portfolioGallery',
       title: 'Galeria de Trabalhos em Destaque',
       type: 'array',
-      group: ['general', 'media', 'social'],
       fieldset: 'gallery',
       of: [
         {
@@ -159,7 +144,6 @@ export default defineType({
       name: 'instagram',
       title: 'Instagram',
       type: 'url',
-      group: ['general', 'media', 'social'],
       fieldset: 'socialLinks',
       description: 'Link completo do perfil (ex: https://instagram.com/seuperfil)',
     }),
@@ -167,7 +151,6 @@ export default defineType({
       name: 'tiktok',
       title: 'TikTok',
       type: 'url',
-      group: ['general', 'media', 'social'],
       fieldset: 'socialLinks',
       description: 'Link completo do perfil (ex: https://tiktok.com/seuperfil)',
     }),
@@ -175,7 +158,6 @@ export default defineType({
       name: 'youtube',
       title: 'YouTube',
       type: 'url',
-      group: ['general', 'media', 'social'],
       fieldset: 'socialLinks',
       description: 'Link completo do perfil (ex: https://youtube.com/seucanal)',
     }),
@@ -183,14 +165,12 @@ export default defineType({
       name: 'email',
       title: 'E-mail de Contato / Orçamentos',
       type: 'email',
-      group: ['general', 'media', 'social'],
       fieldset: 'socialLinks',
     }),
     defineField({
       name: 'whatsapp',
       title: 'WhatsApp / Telefone',
       type: 'string',
-      group: ['general', 'media', 'social'],
       fieldset: 'socialLinks',
       description: 'Número com DDD ou link direto para contato.',
     }),
@@ -198,12 +178,11 @@ export default defineType({
       name: 'externalWebsite',
       title: 'Site ou Portfólio Externo',
       type: 'url',
-      group: ['general', 'media', 'social'],
       fieldset: 'socialLinks',
     }),
 
     // --- RODAPÉ GLOBAL LIMPO ---
-    getGlobalFooterField(['general', 'media', 'social']),
+    getGlobalFooterField(),
   ],
 
   preview: {

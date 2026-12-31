@@ -110,6 +110,25 @@ export default defineConfig({
 
             S.divider(),  
 
+            // Loja: configurações (Singleton) e produtos (Ordenável)
+            S.listItem()
+              .title('Configurações da Loja')
+              .id('storeSettings')
+              .child(
+                S.document()
+                  .schemaType('storeSettings')
+                  .documentId('storeSettings')
+              ),
+
+            orderableDocumentListDeskItem({
+              type: 'product',
+              title: 'Produtos da Loja (Ordenável)',
+              S,
+              context,
+            }),
+
+            S.divider(),
+
             // 9. Blog / Artigos (Lista)
             S.listItem()
               .title('Blog / Artigos')

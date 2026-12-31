@@ -9,33 +9,23 @@ export default defineType({
   title: 'Álbuns e Galerias',
   type: 'document',
 
-  groups: [
-    {name: 'general', title: 'Informações Básicas', default: true},
-    {name: 'hierarchy', title: 'Hierarquia e Organização'},
-    {name: 'rules', title: 'Filtros Automáticos (Ímãs)'},
-    {name: 'manual', title: 'Curadoria Manual (Opcional)'},
-  ],
-
   fields: [
     defineField({
       name: 'title',
       title: 'Título do Álbum / Galeria',
       type: 'string',
-      group: 'general',
       validation: (Rule) => Rule.required().error('O título do álbum é obrigatório.'),
     }),
     defineField({
       name: 'subtitle',
       title: 'Subtítulo / Descrição Curta',
       type: 'string',
-      group: 'general',
       description: 'Breve resumo exibido no topo do álbum ou em cards de navegação.',
     }),
     defineField({
       name: 'slug',
       title: 'Slug (URL Amigável)',
       type: 'slug',
-      group: 'general',
       options: {
         source: 'title',
         maxLength: 96,
@@ -46,7 +36,6 @@ export default defineType({
       name: 'coverImage',
       title: 'Imagem de Capa do Álbum',
       type: 'image',
-      group: 'general',
       options: {hotspot: true},
       fields: [
         {
@@ -63,7 +52,6 @@ export default defineType({
       title: 'Álbum Pai (Hierarquia Superior)',
       type: 'reference',
       to: [{type: 'album'}],
-      group: 'hierarchy',
       description: 'Deixe em branco se este for um álbum principal/raiz. Selecione um álbum caso este seja um sub-álbum (ex: Residências dentro de Arquitetura).',
       options: {
         // Filtro dinâmico seguro para evitar que o álbum aponte para si mesmo (cobre rascunhos e publicados)
@@ -85,7 +73,6 @@ export default defineType({
       name: 'filterCategories',
       title: 'Filtrar por Categorias (Ímãs Múltiplos)',
       type: 'array',
-      group: 'rules',
       of: [
         {
           type: 'reference',
@@ -99,7 +86,6 @@ export default defineType({
       title: 'Filtrar por Tags (Palavras-chave)',
       type: 'array',
       of: [{type: 'string'}],
-      group: 'rules',
       options: {
         layout: 'tags',
       },
@@ -111,7 +97,6 @@ export default defineType({
       name: 'manualProjects',
       title: 'Projetos Adicionados Manualmente',
       type: 'array',
-      group: 'manual',
       of: [
         {
           type: 'reference',
@@ -127,12 +112,11 @@ export default defineType({
       title: 'Texto Descritivo do Álbum (Opcional)',
       type: 'array',
       of: [{type: 'block'}],
-      group: 'general',
       description: 'Texto introdutório para galerias.',
     }),
 
     // --- RODAPÉ GLOBAL ---
-    getGlobalFooterField(['general', 'hierarchy', 'rules', 'manual']),
+    getGlobalFooterField(),
   ],
 
   preview: {

@@ -8,25 +8,18 @@ export default defineType({
   title: 'Respostas de Formulários',
   type: 'document',
 
-  groups: [
-    {name: 'general', title: 'Informações do Envio', default: true},
-    {name: 'answersGroup', title: 'Dados Preenchidos'},
-  ],
-
   fields: [
     defineField({
       name: 'formRef',
       title: 'Formulário Respondido',
       type: 'reference',
       to: [{type: 'formBuilder'}],
-      group: 'general',
       description: 'Qual dos formulários do site gerou esta submissão.',
     }),
     defineField({
       name: 'submittedAt',
       title: 'Data e Hora do Envio',
       type: 'datetime',
-      group: 'general',
       initialValue: () => new Date().toISOString(),
       validation: (Rule) => Rule.required(),
     }),
@@ -34,7 +27,6 @@ export default defineType({
       name: 'status',
       title: 'Status do Atendimento / Lead',
       type: 'string',
-      group: 'general',
       options: {
         list: [
           {title: '🟡 Novo / Não Lido', value: 'new'},
@@ -50,7 +42,6 @@ export default defineType({
       name: 'answers',
       title: 'Respostas Detalhadas',
       type: 'array',
-      group: 'answersGroup',
       description: 'Campos preenchidos pelo visitante no momento do envio.',
       of: [
         {

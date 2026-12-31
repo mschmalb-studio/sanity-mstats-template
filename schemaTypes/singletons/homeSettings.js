@@ -9,12 +9,6 @@ export default defineType({
   title: 'Página Inicial (Hero)',
   type: 'document',
 
-  groups: [
-    {name: 'hero', title: 'Dobra Principal (Hero)', default: true},
-    {name: 'media', title: 'Mídia e Atmosfera (Imagem/Vídeo/Áudio)'},
-    {name: 'cta', title: 'Botões de Ação (CTAs)'},
-  ],
-
   fieldsets: [
     {name: 'titleGroup', title: '✍ Título Principal (Opcional)', options: {columns: 1}},
     {name: 'subtitleGroup', title: '📄 Subtítulo de Apoio (Opcional)', options: {columns: 1}},
@@ -30,7 +24,6 @@ export default defineType({
       name: 'titleLine1',
       title: 'Título - Linha 1',
       type: 'string',
-      group: 'hero',
       fieldset: 'titleGroup',
       description: 'Será ignorada pelo front-end se deixada vazia, sem criar espaço extra.',
     }),
@@ -38,7 +31,6 @@ export default defineType({
       name: 'titleLine2',
       title: 'Título - Linha 2',
       type: 'string',
-      group: 'hero',
       fieldset: 'titleGroup',
       description: 'Será ignorada pelo front-end se deixada vazia, sem criar espaço extra.',
     }),
@@ -46,7 +38,6 @@ export default defineType({
       name: 'subtitleLine1',
       title: 'Subtítulo - Linha 1',
       type: 'string',
-      group: 'hero',
       fieldset: 'subtitleGroup',
       description: 'Será ignorada pelo front-end se deixada vazia, sem criar espaço extra.',
     }),
@@ -54,7 +45,6 @@ export default defineType({
       name: 'subtitleLine2',
       title: 'Subtítulo - Linha 2',
       type: 'string',
-      group: 'hero',
       fieldset: 'subtitleGroup',
       description: 'Será ignorada pelo front-end se deixada vazia, sem criar espaço extra.',
     }),
@@ -64,7 +54,6 @@ export default defineType({
       name: 'heroImage',
       title: 'Imagem de Fundo / Fallback para Mobile',
       type: 'image',
-      group: 'media',
       fieldset: 'bgGroup',
       options: {hotspot: true},
       fields: [
@@ -80,7 +69,6 @@ export default defineType({
       name: 'heroVideoUrl',
       title: 'Link de Vídeo Externo (YouTube / Vimeo)',
       type: 'url',
-      group: 'media',
       fieldset: 'bgGroup',
       description: 'Opcional. Caso prefira usar um link externo para o vídeo de fundo.',
     }),
@@ -88,7 +76,6 @@ export default defineType({
       name: 'heroVideoFile',
       title: 'Arquivo de Vídeo de Fundo (MP4/WebM)',
       type: 'file',
-      group: 'media',
       fieldset: 'bgGroup',
       options: {
         accept: 'video/mp4,video/webm',
@@ -99,7 +86,6 @@ export default defineType({
       name: 'ambientAudioUrl',
       title: 'Link da Playlist / Streaming (Spotify, YouTube Music, etc.)',
       type: 'url',
-      group: 'media',
       fieldset: 'audioGroup',
       description: 'Link opcional para alimentar o player de áudio interativo do front-end (atmosfera do estúdio).',
     }),
@@ -109,7 +95,6 @@ export default defineType({
       name: 'ctaPrimaryText',
       title: 'Texto do Botão Principal',
       type: 'string',
-      group: 'cta',
       fieldset: 'ctaPrimary',
       description: 'Ex: "Agende seu horário" ou "Explorar portfólio".',
     }),
@@ -117,7 +102,6 @@ export default defineType({
       name: 'ctaPrimaryLink',
       title: 'Link de Destino (Principal)',
       type: 'string',
-      group: 'cta',
       fieldset: 'ctaPrimary',
       description: 'Ex: /contato ou link direto do WhatsApp.',
     }),
@@ -125,7 +109,6 @@ export default defineType({
       name: 'ctaSecondaryText',
       title: 'Texto do Botão Secundário',
       type: 'string',
-      group: 'cta',
       fieldset: 'ctaSecondary',
       description: 'Ex: "Conheça os Artistas" ou "Nossa História".',
     }),
@@ -133,13 +116,12 @@ export default defineType({
       name: 'ctaSecondaryLink',
       title: 'Link de Destino (Secundário)',
       type: 'string',
-      group: 'cta',
       fieldset: 'ctaSecondary',
       description: 'Ex: /equipe ou /sobre.',
     }),
 
     // --- RODAPÉ GLOBAL LIMPO ---
-    getGlobalFooterField(['hero', 'media', 'cta']),
+    getGlobalFooterField(),
   ],
 
   preview: {

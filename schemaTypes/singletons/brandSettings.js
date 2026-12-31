@@ -15,7 +15,6 @@ function imageField(config) {
     title: config.title,
     description: config.description,
     type: 'image',
-    group: config.group || 'media', // Recebe o grupo enviado na chamada
     fieldset: config.fieldset,
     options: {
       hotspot: true,
@@ -38,7 +37,6 @@ function colorField(config) {
     title: config.title,
     description: config.description,
     type: 'color',
-    group: config.group || 'colors', // Vincula especificamente ao grupo de cores
     fieldset: 'palette',
     options: {
       disableAlpha: true,
@@ -50,12 +48,6 @@ export default defineType({
   name: 'brandSettings',
   title: 'Identidade Visual',
   type: 'document',
-
-  groups: [
-    {name: 'media', title: 'Logotipos e Ícones', default: true},
-    {name: 'colors', title: 'Paleta de Cores'},
-    {name: 'typography', title: 'Tipografia'},
-  ],
 
   fieldsets: [
     {name: 'logos', title: '📂 Logotipos Principais (Header / Footer)', options: {columns: 2}},
@@ -72,28 +64,24 @@ export default defineType({
       title: 'Logo Principal',
       description: 'Versão principal para fundos claros.',
       fieldset: 'logos',
-      group: 'media',
     }),
     imageField({
       name: 'logoSecondary',
       title: 'Logo Secundária',
       description: 'Versão adaptada para fundos escuros.',
       fieldset: 'logos',
-      group: 'media',
     }),
     imageField({
       name: 'iconMain',
       title: 'Ícone / Símbolo',
       description: 'Símbolo isolado da marca.',
       fieldset: 'icons',
-      group: 'media',
     }),
     imageField({
       name: 'iconSecondary',
       title: 'Ícone (Versão Clara)',
       description: 'Símbolo adaptado para fundos escuros.',
       fieldset: 'icons',
-      group: 'media',
     }),
 
     defineField({
@@ -101,7 +89,6 @@ export default defineType({
       title: 'Favicon do Site',
       description: 'Ícone da aba do navegador. Envie uma imagem quadrada (ex: 512x512px).',
       type: 'image',
-      group: 'media',
       fieldset: 'browser',
       options: {hotspot: true},
     }),
@@ -111,19 +98,16 @@ export default defineType({
       name: 'colorPrimary',
       title: 'Cor Primária',
       description: 'Principal (#111111)',
-      group: 'colors',
     }),
     colorField({
       name: 'colorSecondary',
       title: 'Cor Secundária',
       description: 'Fundo (#F9F9F8)',
-      group: 'colors',
     }),
     colorField({
       name: 'colorAccent',
       title: 'Cor de Destaque',
       description: 'Apoio (#666666)',
-      group: 'colors',
     }),
 
     // --- BLOCO 3: TIPOGRAFIA ---
@@ -131,7 +115,6 @@ export default defineType({
       name: 'fontHeading',
       title: 'Fonte dos Títulos',
       type: 'string',
-      group: 'typography',
       fieldset: 'typeGroup',
       components: {
         input: HeadingFontInput,
@@ -141,7 +124,6 @@ export default defineType({
       name: 'fontSubheading',
       title: 'Fonte dos Subtítulos',
       type: 'string',
-      group: 'typography',
       fieldset: 'typeGroup',
       components: {
         input: SubheadingFontInput,
@@ -151,7 +133,6 @@ export default defineType({
       name: 'fontBody',
       title: 'Fonte do Corpo de Texto',
       type: 'string',
-      group: 'typography',
       fieldset: 'typeGroup',
       components: {
         input: BodyFontInput,

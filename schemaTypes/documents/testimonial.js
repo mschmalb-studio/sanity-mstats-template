@@ -12,19 +12,12 @@ export default defineType({
 
   orderings: [orderRankOrdering],
 
-  groups: [
-    {name: 'guide', title: '💡 Instruções', default: true},
-    {name: 'general', title: 'Dados do Depoimento'},
-    {name: 'author', title: 'Autor & Imagem'},
-  ],
-
   fields: [
     // --- NOTA EXPLICATIVA NO TOPO (GUIA PARA O USUÁRIO) ---
     defineField({
       name: 'instructionNote',
       title: 'Nota Explicativa',
       type: 'string',
-      group: 'guide',
       readOnly: true,
       initialValue: 'ℹ️ Dica: Embora avaliações externas (como o Google) tragam forte credibilidade, você pode cadastrar depoimentos manuais aqui para exibi-los em destaque no site. Use o arrastar e soltar na lista para ordenar a prioridade!',
     }),
@@ -37,7 +30,6 @@ export default defineType({
       title: 'Citação / Texto do Depoimento',
       type: 'text',
       rows: 4,
-      group: 'general',
       validation: (Rule) => Rule.required().error('O texto do depoimento é obrigatório.'),
       description: 'O que o cliente ou parceiro disse.',
     }),
@@ -45,7 +37,6 @@ export default defineType({
       name: 'rating',
       title: 'Nota / Avaliação (1 a 5 estrelas)',
       type: 'number',
-      group: 'general',
       options: {
         list: [
           {title: '⭐ 1 Estrela', value: 1},
@@ -61,7 +52,6 @@ export default defineType({
       name: 'highlight',
       title: 'Destacar na Página Inicial?',
       type: 'boolean',
-      group: 'general',
       description: 'Marque para exibir este depoimento nas seçōes de maior visibilidade.',
       initialValue: false,
     }),
@@ -71,20 +61,17 @@ export default defineType({
       name: 'authorName',
       title: 'Nome do Autor',
       type: 'string',
-      group: 'author',
       validation: (Rule) => Rule.required().error('O nome do autor é obrigatório.'),
     }),
     defineField({
       name: 'authorRole',
       title: 'Cargo / Vínculo (Ex: Cliente de Tatuagem, Aluno)',
       type: 'string',
-      group: 'author',
     }),
     defineField({
       name: 'avatar',
       title: 'Foto / Avatar do Autor',
       type: 'image',
-      group: 'author',
       options: {hotspot: true},
       fields: [
         {
@@ -96,7 +83,7 @@ export default defineType({
     }),
 
     // --- RODAPÉ GLOBAL ---
-    getGlobalFooterField(['guide', 'general', 'author']),
+    getGlobalFooterField(),
   ],
 
   preview: {

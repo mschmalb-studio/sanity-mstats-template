@@ -9,33 +9,23 @@ export default defineType({
   title: 'Projetos / Elementos',
   type: 'document',
 
-  groups: [
-    {name: 'general', title: 'Informações Básicas', default: true},
-    {name: 'classification', title: 'Classificação e Autoria'},
-    {name: 'media', title: 'Mídia e Galeria'},
-    {name: 'content', title: 'Detalhes'},
-  ],
-
   fields: [
     defineField({
       name: 'title',
       title: 'Título do Elemento / Obra',
       type: 'string',
-      group: 'general',
       validation: (Rule) => Rule.required().error('O título é obrigatório.'),
     }),
     defineField({
       name: 'subtitle',
       title: 'Subtítulo / Resumo Curto',
       type: 'string',
-      group: 'general',
       description: 'Texto de apoio ou subtítulo exibido abaixo do título principal.',
     }),
     defineField({
       name: 'slug',
       title: 'Slug (URL Amigável)',
       type: 'slug',
-      group: 'general',
       options: {
         source: 'title',
         maxLength: 96,
@@ -49,7 +39,6 @@ export default defineType({
       title: 'Categoria Principal (Filtro Rígido)',
       type: 'reference',
       to: [{type: 'category'}],
-      group: 'classification',
       validation: (Rule) => Rule.required().error('Selecione uma categoria para evitar vazamentos de dados.'),
       description: 'Define a macro-categoria deste item (ex: Pintura, Escultura, Curso, Projeto).',
     }),
@@ -58,7 +47,6 @@ export default defineType({
       title: 'Tags / Palavras-chave (Filtro Flexível)',
       type: 'array',
       of: [{type: 'string'}],
-      group: 'classification',
       options: {
         layout: 'tags',
       },
@@ -69,14 +57,12 @@ export default defineType({
       title: 'Autor / Responsável (Colaborador da Casa)',
       type: 'reference',
       to: [{type: 'person'}],
-      group: 'classification',
       description: 'Opcional: Vincule a uma pessoa já cadastrada na aba "Pessoas / Colaboradores".',
     }),
     defineField({
       name: 'authorExternalName',
       title: 'Autor / Responsável (Nome Externo / Convidado)',
       type: 'string',
-      group: 'classification',
       description: 'Use este campo caso o autor não seja um colaborador fixo cadastrado (ex: Artista Convidado).',
     }),
 
@@ -85,7 +71,6 @@ export default defineType({
       name: 'mainImage',
       title: 'Imagem de Capa / Destaque',
       type: 'image',
-      group: 'media',
       options: {hotspot: true},
       fields: [
         {
@@ -100,7 +85,6 @@ export default defineType({
       name: 'gallery',
       title: 'Carrossel / Galeria de Detalhes',
       type: 'array',
-      group: 'media',
       of: [
         {
           type: 'image',
@@ -128,12 +112,11 @@ export default defineType({
       title: 'Descrição Completa',
       type: 'array',
       of: [{type: 'block'}],
-      group: 'content',
       description: 'Texto detalhado sobre o elemento, ficha técnica, história ou especificações.',
     }),
 
     // --- RODAPÉ GLOBAL ---
-    getGlobalFooterField(['general', 'classification', 'media', 'content']),
+    getGlobalFooterField(),
   ],
 
   preview: {

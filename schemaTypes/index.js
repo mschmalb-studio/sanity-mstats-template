@@ -4,6 +4,7 @@
 import brandSettings from './singletons/brandSettings'
 import homeSettings from './singletons/homeSettings'
 import companySettings from './singletons/companySettings'
+import storeSettings from './singletons/storeSettings'
 import studioGuide from './singletons/studioGuide'
 
 // 2. Documents (Arquivos em: ./documents/)
@@ -20,6 +21,7 @@ import faq from './documents/faq'
 import downloadable from './documents/downloadable'
 import formSubmission from './documents/formSubmission'
 import supportAsset from './documents/supportAsset'
+import product from './documents/product'
 
 // 3. Objects (Arquivos em: ./objects/)
 import formBuilder from './objects/formBuilder'
@@ -30,6 +32,7 @@ export const schemaTypes = [
   brandSettings,
   homeSettings,
   companySettings,
+  storeSettings,
   studioGuide,
 
   // Documents (Coleções / Múltiplos Itens)
@@ -46,6 +49,7 @@ export const schemaTypes = [
   downloadable,
   formSubmission,
   supportAsset,
+  product,
 
   // Objects (Blocos Reutilizáveis)
   formBuilder,

@@ -9,25 +9,17 @@ export default defineType({
   title: 'Páginas Modulares (Builder)',
   type: 'document',
 
-  groups: [
-    {name: 'general', title: 'Configurações da Página', default: true},
-    {name: 'builder', title: 'Construtor de Blocos (Layout)'},
-    {name: 'seo', title: 'SEO e Metadados'},
-  ],
-
   fields: [
     defineField({
       name: 'title',
       title: 'Título da Página',
       type: 'string',
-      group: 'general',
       validation: (Rule) => Rule.required().error('O título da página é obrigatório.'),
     }),
     defineField({
       name: 'slug',
       title: 'Slug (URL Amigável)',
       type: 'slug',
-      group: 'general',
       options: {
         source: 'title',
         maxLength: 96,
@@ -39,7 +31,6 @@ export default defineType({
       title: 'Breve Descrição / Resumo',
       type: 'text',
       rows: 2,
-      group: 'general',
       description: 'Resumo interno ou para listagens.',
     }),
 
@@ -48,7 +39,6 @@ export default defineType({
       name: 'pageBuilder',
       title: 'Blocos de Conteúdo da Página',
       type: 'array',
-      group: 'builder',
       description: 'Adicione, organize e reordene blocos para montar a estrutura visual desta página.',
       of: [
         // 1. Bloco Hero / Destaque de Abertura
@@ -219,7 +209,6 @@ export default defineType({
       name: 'seoTitle',
       title: 'Título SEO (Meta Title)',
       type: 'string',
-      group: 'seo',
       description: 'Título exibido nas abas do navegador e no Google (máx. 60 caracteres).',
     }),
     defineField({
@@ -227,12 +216,11 @@ export default defineType({
       title: 'Descrição SEO (Meta Description)',
       type: 'text',
       rows: 2,
-      group: 'seo',
       description: 'Resumo exibido nos resultados de busca do Google (máx. 160 caracteres).',
     }),
 
     // --- RODAPÉ GLOBAL ---
-    getGlobalFooterField(['general', 'builder', 'seo']),
+    getGlobalFooterField(),
   ],
 
   preview: {

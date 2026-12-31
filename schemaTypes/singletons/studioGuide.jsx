@@ -8,11 +8,6 @@ export default defineType({
   title: '📖 Guia do Studio',
   type: 'document',
 
-  groups: [
-    {name: 'general', title: 'Visão Geral & Manual', default: true},
-    {name: 'instructions', title: 'Instruções por Seção'},
-  ],
-
   fields: [
     // =========================================================================
     // VISÃO GERAL & MANUAL (GRUPO: GENERAL)
@@ -22,7 +17,6 @@ export default defineType({
       title: 'Visão Geral',
       type: 'text',
       rows: 4,
-      group: 'general',
       initialValue:
         'Bem-vindo ao painel de controle do seu site! Este painel foi estruturado para dar total autonomia na gestão de páginas, serviços, portfólio, agenda e leads. Siga as orientações abaixo antes de publicar novos conteúdos.',
     }),
@@ -34,7 +28,6 @@ export default defineType({
       name: 'manualPdf1Notice',
       title: '📖 Manual 1: Boas-Vindas ao Sanity Studio',
       type: 'string',
-      group: 'general',
       components: {
         field: () => (
           <div
@@ -80,7 +73,6 @@ export default defineType({
       name: 'manualPdf2Notice',
       title: '📘 Manual 2: Guia Prático do Painel',
       type: 'string',
-      group: 'general',
       components: {
         field: () => (
           <div
@@ -132,7 +124,6 @@ export default defineType({
       title: '1. Identidade Visual (brandSettings)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Centraliza os ativos da identidade visual global do site.\n\n' +
         'Orientações:\n' +
@@ -148,7 +139,6 @@ export default defineType({
       title: '2. Página Inicial (homeSettings)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Gerencia os textos fixos de apresentação da Home.\n\n' +
         'Orientações:\n' +
@@ -163,7 +153,6 @@ export default defineType({
       title: '3. Empresa / Studio (companySettings)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Centraliza dados de contato, endereço e redes sociais exibidos nos rodapés e cabeçalhos.\n\n' +
         'Orientações:\n' +
@@ -178,7 +167,6 @@ export default defineType({
       title: '4. Serviços / Ofertas (service)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Cadastra cada serviço ou procedimento oferecido pela empresa.\n\n' +
         'Orientações:\n' +
@@ -194,7 +182,6 @@ export default defineType({
       title: '5. Pessoas / Colaboradores (person)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Cadastra os colaboradores, especialistas, artistas ou sócios da empresa.\n\n' +
         'Orientações:\n' +
@@ -209,7 +196,6 @@ export default defineType({
       title: '6. Categorias (category)',
       type: 'text',
       rows: 5,
-      group: 'instructions',
       initialValue:
         'Função: Cria etiquetas de organização para filtrar serviços, projetos, posts e eventos.\n\n' +
         'Orientações:\n' +
@@ -223,7 +209,6 @@ export default defineType({
       title: '7. Projetos / Elementos (project)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Registra individualmente os elementos/projetos/trabalhos que irão aparecer em galerias e álbuns.\n\n' +
         'Orientações:\n' +
@@ -238,7 +223,6 @@ export default defineType({
       title: '8. Álbuns e Galerias (album)',
       type: 'text',
       rows: 5,
-      group: 'instructions',
       initialValue:
         'Função: Agrupa coleções e acervos de fotos independentes. Organiza os itens de Projetos/Elementos.\n\n' +
         'Orientações:\n' +
@@ -252,7 +236,6 @@ export default defineType({
       title: '9. Blog / Artigos (post)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Publica artigos educativos, notícias da empresa e conteúdos de marketing.\n\n' +
         'Orientações:\n' +
@@ -267,7 +250,6 @@ export default defineType({
       title: '10. FAQ / Ajuda (faq)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Alimenta os blocos (estilo sanfona) do site para tirar dúvidas dos clientes.\n\n' +
         'Orientações:\n' +
@@ -282,7 +264,6 @@ export default defineType({
       title: '11. Depoimentos / Avaliações (testimonial)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Exibe a aprovação e a satisfação de clientes reais (Prova Social). Funciona à partir da criação de um formulário de pesquisa a ser exibido na front end do site (semelhante às avaliações google).\n\n' +
         'Orientações:\n' +
@@ -297,7 +278,6 @@ export default defineType({
       title: '12. Agenda & Eventos (event)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Cria e gerencia o calendário de eventos, palestras, workshops ou plantões.\n\n' +
         'Orientações:\n' +
@@ -312,7 +292,6 @@ export default defineType({
       title: '13. Formulários Dinâmicos (formBuilder)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Cria formulários personalizados sob medida sem precisar programar.\n\n' +
         'Orientações:\n' +
@@ -326,7 +305,6 @@ export default defineType({
       title: '14. Downloads e Materiais (downloadable)',
       type: 'text',
       rows: 5,
-      group: 'instructions',
       initialValue:
         'Função: Disponibiliza materiais ricos, PDFs, manuais e e-books para os visitantes.\n\n' +
         'Orientações:\n' +
@@ -340,7 +318,6 @@ export default defineType({
       title: '15. Páginas Modulares (page)',
       type: 'text',
       rows: 6,
-      group: 'instructions',
       initialValue:
         'Função: Monta e estrutura o layout visual de páginas inteiras bloco a bloco.\n\n' +
         'Orientações:\n' +
@@ -354,12 +331,26 @@ export default defineType({
       title: '16. Respostas Recebidas (formSubmission)',
       type: 'text',
       rows: 5,
-      group: 'instructions',
       initialValue:
         'Função: Caixa de entrada onde chegam todas as mensagens enviadas pelos visitantes do site.\n\n' +
         'Orientações:\n' +
         '• Status: Altere o status conforme o atendimento avança (🟡 Novo -> 🔵 Em Andamento -> 🟢 Concluído).\n' +
         '• Uso: Utilize esta seção como um mini-CRM para consultar os dados, telefones e anexos enviados pelos clientes.',
+    }),
+
+    // 17. Loja
+    defineField({
+      name: 'guideStore',
+      title: '17. Loja (storeSettings e product)',
+      type: 'text',
+      rows: 8,
+      initialValue:
+        'Função: Vitrine dos produtos. Carrinho, pagamento, estoque e entrega ficam na loja on-line externa.\n\n' +
+        'Orientações:\n' +
+        '• Mostrar loja: Em "Configurações da Loja", liga ou desliga a loja inteira no site.\n' +
+        '• Cadastro: Crie primeiro o item na loja on-line. Depois, copie o preço e o link para o produto aqui.\n' +
+        '• Variações: Cadastre cada tamanho como um item na loja on-line e adicione uma linha para cada um no mesmo produto.\n' +
+        '• Preço: O valor cobrado é o da loja on-line. Ao mudar, atualize nos dois lugares.',
     }),
   ],
 
