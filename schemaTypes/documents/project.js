@@ -2,6 +2,7 @@
 // SCHEMA — PROJETO / OBRA / ELEMENTO (project)
 // ----------------------------------------------------------------------------
 import {defineField, defineType} from 'sanity'
+import {orderRankField, orderRankOrdering} from '@sanity/orderable-document-list'
 import {getGlobalFooterField} from '../../utils/globalFooter'
 
 export default defineType({
@@ -9,7 +10,12 @@ export default defineType({
   title: 'Projetos / Elementos',
   type: 'document',
 
+  orderings: [orderRankOrdering],
+
   fields: [
+    // Campo oculto que gerencia a posição do arrastar e soltar nos bastidores. Itens novos entram no topo.
+    orderRankField({type: 'project', newItemPosition: 'before'}),
+
     defineField({
       name: 'title',
       title: 'Título do Elemento / Obra',

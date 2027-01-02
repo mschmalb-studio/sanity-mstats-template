@@ -2,6 +2,7 @@
 // SCHEMA — ÁLBUNS E GALERIAS (album)
 // ----------------------------------------------------------------------------
 import {defineField, defineType} from 'sanity'
+import {orderRankField, orderRankOrdering} from '@sanity/orderable-document-list'
 import {getGlobalFooterField} from '../../utils/globalFooter'
 
 export default defineType({
@@ -9,7 +10,12 @@ export default defineType({
   title: 'Álbuns e Galerias',
   type: 'document',
 
+  orderings: [orderRankOrdering],
+
   fields: [
+    // Campo oculto que gerencia a posição do arrastar e soltar nos bastidores.
+    orderRankField({type: 'album'}),
+
     defineField({
       name: 'title',
       title: 'Título do Álbum / Galeria',

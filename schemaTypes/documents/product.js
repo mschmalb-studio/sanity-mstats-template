@@ -7,15 +7,6 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 import {orderRankField, orderRankOrdering} from '@sanity/orderable-document-list'
 import {getGlobalFooterField} from '../../utils/globalFooter'
 
-const PRODUCT_TYPES = [
-  {title: 'Print', value: 'print'},
-  {title: 'Camiseta', value: 'tshirt'},
-  {title: 'Original', value: 'original'},
-  {title: 'Flash', value: 'flash'},
-  {title: 'Roupa', value: 'clothing'},
-  {title: 'Outro', value: 'other'},
-]
-
 const STATUS_OPTIONS = [
   {title: '🟢 Disponível', value: 'available'},
   {title: '🔴 Esgotado', value: 'soldOut'},
@@ -66,11 +57,12 @@ export default defineType({
       validation: (Rule) => Rule.required().error('Escolha a situação do produto.'),
     }),
     defineField({
-      name: 'productType',
-      title: 'Tipo de Produto',
-      type: 'string',
-      options: {list: PRODUCT_TYPES},
-      validation: (Rule) => Rule.required().error('Escolha o tipo do produto.'),
+      name: 'category',
+      title: 'Categoria (Opcional)',
+      type: 'reference',
+      to: [{type: 'productCategory'}],
+      description:
+        'Separa a página da loja em grupos. Sem categorias, os produtos aparecem numa lista única, na ordem do painel.',
     }),
     defineField({
       name: 'mainImage',
@@ -221,13 +213,12 @@ export default defineType({
   ],
 
   preview: {
-    select: {title: 'title', type: 'productType', status: 'status', media: 'mainImage'},
-    prepare({title, type, status, media}) {
-      const typeTitle = PRODUCT_TYPES.find((item) => item.value === type)?.title || 'Sem tipo'
+    select: {title: 'title', category: 'category.title', status: 'status', media: 'mainImage'},
+    prepare({title, category, status, media}) {
       const statusTitle = STATUS_OPTIONS.find((item) => item.value === status)?.title
       return {
         title: title || 'Produto sem nome',
-        subtitle: [typeTitle, statusTitle].filter(Boolean).join(' • '),
+        subtitle: [category, statusTitle].filter(Boolean).join(' • '),
         media,
       }
     },

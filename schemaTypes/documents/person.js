@@ -73,6 +73,14 @@ export default defineType({
       description: 'Ex: São Paulo, SP — Brasil',
     }),
     defineField({
+      name: 'workplace',
+      title: 'Local de Trabalho (Estúdio / Ateliê / Loja)',
+      type: 'string',
+      fieldset: 'identity',
+      description:
+        'Nome do lugar onde a pessoa atende. Aparece acima do endereço e ajuda o mapa a achar o perfil certo no Google.',
+    }),
+    defineField({
       name: 'specialties',
       title: 'Lista de Estilos / Habilidades',
       type: 'array',

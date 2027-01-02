@@ -22,6 +22,7 @@ import downloadable from './documents/downloadable'
 import formSubmission from './documents/formSubmission'
 import supportAsset from './documents/supportAsset'
 import product from './documents/product'
+import productCategory from './documents/productCategory'
 
 // 3. Objects (Arquivos em: ./objects/)
 import formBuilder from './objects/formBuilder'
@@ -50,6 +51,7 @@ export const schemaTypes = [
   formSubmission,
   supportAsset,
   product,
+  productCategory,
 
   // Objects (Blocos Reutilizáveis)
   formBuilder,

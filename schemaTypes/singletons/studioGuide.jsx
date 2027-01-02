@@ -187,7 +187,8 @@ export default defineType({
         'Orientações:\n' +
         '• Nome & Cargo: Preencha o nome completo e o cargo exato (ex: Mecânico Chefe, Especialista, Tatuador Resident).\n' +
         '• Avatar/Foto: Utilize fotos de rosto bem iluminadas e de preferência quadradas (1:1) com fundo neutro.\n' +
-        '• Biografia: Escreva uma breve apresentação destacando a experiência do profissional.',
+        '• Biografia: Escreva uma breve apresentação destacando a experiência do profissional.\n' +
+        '• Local de Trabalho: Nome do estúdio ou ateliê, exibido acima do endereço e usado para achar o perfil no mapa.',
     }),
 
     // 6. Categorias
@@ -214,7 +215,8 @@ export default defineType({
         'Orientações:\n' +
         '• Imagem de Capa: Foto principal que aparecerá nas vitrines do site (preencha o Alt Text).\n' +
         '• Vínculos: Selecione a Categoria correta e o Profissional responsável pelo projeto.\n' +
-        '• Galeria Adicional: Adicione várias fotos detalhadas do processo ou do resultado final.',
+        '• Galeria Adicional: Adicione várias fotos detalhadas do processo ou do resultado final.\n' +
+        '• Ordem: Arraste os itens na lista para mudar a ordem no site. Itens novos entram no topo.',
     }),
 
     // 8. Álbuns e Galerias
@@ -227,7 +229,8 @@ export default defineType({
         'Função: Agrupa coleções e acervos de fotos independentes. Organiza os itens de Projetos/Elementos.\n\n' +
         'Orientações:\n' +
         '• Título & Capa: Dê um nome ao álbum (ex: Inauguração do Estúdio, Fotos da Oficina) e defina uma capa.\n' +
-        '• Fotos: Faça upload em lote das imagens e insira legendas em cada foto quando necessário.',
+        '• Fotos: Faça upload em lote das imagens e insira legendas em cada foto quando necessário.\n' +
+        '• Ordem: Arraste os álbuns na lista para mudar a ordem das capas no site.',
     }),
 
     // 9. Blog / Artigos
@@ -349,6 +352,7 @@ export default defineType({
         'Orientações:\n' +
         '• Mostrar loja: Em "Configurações da Loja", liga ou desliga a loja inteira no site.\n' +
         '• Cadastro: Crie primeiro o item na loja on-line. Depois, copie o preço e o link para o produto aqui.\n' +
+        '• Categorias: Opcionais. Crie as suas em "Categorias da Loja" e escolha uma em cada produto. Arraste para mudar a ordem dos grupos no site.\n' +
         '• Variações: Cadastre cada tamanho como um item na loja on-line e adicione uma linha para cada um no mesmo produto.\n' +
         '• Preço: O valor cobrado é o da loja on-line. Ao mudar, atualize nos dois lugares.',
     }),
